@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #158CD1;
+  --color-accent: #F1B500;
+  --color-background: #1A1A1A;
+}
+
+body {
+  background-color: var(--color-background);
+  color: white;
+  user-select: none;
+  font-size: .9rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* CodeMirror */
+.cm-editor {
+  font-size: .9rem;
+}
+.cm-scroller > * {
+  min-height: 12rem !important;
+}
+.cm-content, .cm-scroller {
+  background-color: #222;
+}
+.cm-gutters {
+  background-color: #222 !important;
+  color: white
+}
+.cm-activeLine, .cm-activeLineGutter {
+  background-color: transparent !important;
+}
+
+.cm-gutters.cm-gutters-before {
+  border: none;
+}
+.cm-cursor {
+  border-color: white !important;
+}
+
+.cm-editor .cm-scroller ::selection {
+  background: rgba(255,255,255,0.3) !important;
+  color: inherit !important;
+}

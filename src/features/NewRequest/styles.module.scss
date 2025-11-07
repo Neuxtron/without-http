@@ -1,0 +1,13 @@
+.headersTable {
+  width: 100%;
+  border-collapse: collapse;
+
+  td {
+    border: 1px solid #555;
+    padding: 12px;
+
+    &:first-child {
+      width: 30%;
+    }
+  }
+}
