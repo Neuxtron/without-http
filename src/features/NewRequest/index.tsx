@@ -1,4 +1,4 @@
-import { useState, type RefObject } from "react"
+import { useState } from "react"
 import BodyTabs from "./BodyTabs"
 import Collapsable from "../../_components/Collapsable"
 import ReactCodeMirror from "@uiw/react-codemirror"
@@ -7,11 +7,12 @@ import { syntaxHighlighting } from "@codemirror/language";
 import { jsonHighlightStyle } from "../../_lib/constants";
 import UrlSection from "./UrlSection"
 import HeadersSection from "./HeadersSection.tsx"
+import type RequestHeaders from "../../types/RequestHeaders.ts"
 
 export default function NewRequestPage() {
   //-------/ State /-------/
   const [methodIndex, setMethodIndex] = useState(0)
-  const [headersRefs, setHeadersRef] = useState<RefObject<HTMLInputElement>[]>([])
+  const [requestHeaders, setRequestHeaders] = useState<RequestHeaders[]>([])
 
   return (
     <div className="p-8">
@@ -24,7 +25,8 @@ export default function NewRequestPage() {
 
       {/* Header Section */}
       <HeadersSection
-        
+        requestHeaders={requestHeaders}
+        setRequestHeaders={setRequestHeaders}
       />
 
       {/* Body Section */}
