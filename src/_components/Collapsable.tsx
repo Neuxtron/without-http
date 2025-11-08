@@ -12,7 +12,7 @@ export default function Collapsable({ title, children, defaultCollapsed = true }
   const toggleCollapse = () => setCollapsed((prev) => !prev)
   
   return (
-    <div className="pt-8 relative">
+    <div className="pt-4 relative border-b border-neutral-700">
       <button
         className="
           flex items-center cursor-pointer py-1 text-white/40

@@ -40,7 +40,16 @@ const muiTheme = createTheme({
           textTransform: "none"
         }
       }
-    }
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          '& .MuiTouchRipple-root .MuiTouchRipple-child': {
+            backgroundColor: 'rgba(255, 255, 255, 0.3)',
+          },
+        },
+      },
+    },
   }
 })
 

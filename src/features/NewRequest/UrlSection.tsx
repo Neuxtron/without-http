@@ -1,13 +1,16 @@
 import { Popover, Button } from "@mui/material";
 import { MdArrowDropDown } from "react-icons/md";
 import { httpMethods } from "../../_lib/constants";
-import { useState, type Dispatch, type MouseEventHandler, type SetStateAction } from "react";
+import { forwardRef, useState, type Dispatch, type MouseEventHandler, type SetStateAction } from "react";
 
 interface UrlSectionProps {
   methodIndex: number
   setMethodIndex: Dispatch<SetStateAction<number>>
+  sendRequest: () => void
 }
-export default function UrlSection({ methodIndex, setMethodIndex }: UrlSectionProps) {
+const UrlSection = forwardRef<HTMLInputElement, UrlSectionProps>((props: UrlSectionProps, urlRef) => {
+  const { methodIndex, setMethodIndex, sendRequest } = props
+  
   //-------/ State /-------/
   const [methodsAnchor, setMethodsAnchor] = useState<HTMLButtonElement | null>(null)
   
@@ -41,8 +44,11 @@ export default function UrlSection({ methodIndex, setMethodIndex }: UrlSectionPr
   }
 
   return (
-    <div className="flex">
+    <div className="
+      flex sticky top-0 bg-background py-4 px-6 z-1 border-b border-neutral-700
+    ">
       <input
+        ref={urlRef}
         type="text"
         className="flex-1 bg-white/5 outline-none text-white py-2 px-4"
         placeholder="Enter request URL"
@@ -98,10 +104,16 @@ export default function UrlSection({ methodIndex, setMethodIndex }: UrlSectionPr
         </Popover>
       </div>
 
-      <Button variant="contained" color="primary">Send</Button>
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={sendRequest}
+      >
+        Send
+      </Button>
     </div>
   )
-}
+})
 
 interface HttpMethodItemProps {
   name: string
@@ -124,3 +136,5 @@ function HttpMethodItem({ name, twColor, index, setIndex }: HttpMethodItemProps)
     </button>
   )
 }
+
+export default UrlSection

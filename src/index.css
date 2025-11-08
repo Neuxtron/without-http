@@ -10,7 +10,7 @@ body {
   background-color: var(--color-background);
   color: white;
   user-select: none;
-  font-size: .9rem;
+  font-size: .85rem;
 }
 
 button {
@@ -19,10 +19,10 @@ button {
 
 /* CodeMirror */
 .cm-editor {
-  font-size: .9rem;
+  font-size: .85rem;
 }
 .cm-scroller > * {
-  min-height: 12rem !important;
+  min-height: 10rem !important;
 }
 .cm-content, .cm-scroller {
   background-color: #222;

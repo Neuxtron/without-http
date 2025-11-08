@@ -39,7 +39,10 @@ export default function HeadersSection({ requestHeaders, setRequestHeaders }: He
                       id={`header-${index}`}
                       onClick={() => removeHeaders(index)}
                     >
-                      <MdOutlineDelete className="text-red-400 m-1" size={24} />
+                      <MdOutlineDelete
+                        className="text-red-400"
+                        size={20}
+                      />
                     </IconButton>
                   </div>
                 </td>

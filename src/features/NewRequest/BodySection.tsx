@@ -1,16 +1,35 @@
 import { Tabs, Tab } from "@mui/material";
-import { useState } from "react";
+import { useRef, useState, type RefObject } from "react";
+import Collapsable from "../../_components/Collapsable";
 import JsonTabView from "./JsonTabView";
 
-export default function BodyTabs() {
+interface BodySectionProps {
+  requestBody: RefObject<string | FormData | null>
+}
+export default function BodySection({ requestBody }: BodySectionProps) {
+  //-------/ Hooks /-------/
   const [value, setValue] = useState<number>(0);
-
+  const jsonBody = useRef("")
+  
+  //-------/ Helpers /-------/
   const handleChange = (_: any, newValue: number) => {
     setValue(newValue);
   };
+  const onJsonChange = (value: string) => {
+    jsonBody.current = value
+    requestBody.current = value
+  }
 
+  if (value === 0) {
+    requestBody.current = null
+  }
+  if (value === 1) {
+    requestBody.current = jsonBody.current
+  }
+  
   return (
-    <div className="w-full">
+    <Collapsable title="Request Body">
+      <div className="w-full">
       {/* Tabs */}
       <Tabs
         value={value}
@@ -36,10 +55,11 @@ export default function BodyTabs() {
         </p>
       </TabPanel>
       <TabPanel value={value} index={1}>
-        <JsonTabView />
+        <JsonTabView onJsonChange={onJsonChange} />
       </TabPanel>
     </div>
-  );
+    </Collapsable>
+  )
 }
 
 interface TabPanelProps {
@@ -58,7 +78,7 @@ function TabPanel(props: TabPanelProps) {
       hidden={!selected}
       {...other}
     >
-      <div className={`p-2 min-h-64 ${selected ? "" : "hidden"}`}>
+      <div className={`p-2 min-h-52 ${selected ? "" : "hidden"}`}>
         {children}
       </div>
     </div>
