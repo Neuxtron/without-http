@@ -16,6 +16,7 @@ export default function HeadersSection({ requestHeaders, setRequestHeaders }: He
     const newHeaders: RequestHeaders = { id: v4(), refs }
     setRequestHeaders((prev) => [...prev, newHeaders])
   }
+  // OPTIMIZE: usecallback
   const removeHeaders = (removeIndex: number) => {
     setRequestHeaders((prev) => {
       console.log(removeIndex)

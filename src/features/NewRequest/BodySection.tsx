@@ -20,6 +20,10 @@ export default function BodySection({ requestBody }: BodySectionProps) {
     requestBody.current = value
   }
 
+  /**
+   * Make sure to update parent's value when adding
+   * a new body type
+   */
   if (value === 0) {
     requestBody.current = null
   }
